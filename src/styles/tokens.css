@@ -1,0 +1,19 @@
+/* Reference-informed approximations; exact source values cannot be recovered from video. */
+@theme {
+  --font-sans: 'Inter Variable', Arial, sans-serif;
+  --color-canvas: #090909;
+  --color-surface: #111111;
+  --color-ink: #eeeeeb;
+  --color-muted: #a2a29e;
+  --color-accent: #d0ff00;
+  --color-rule: #2b2b28;
+}
+
+:root {
+  --page-gutter: clamp(1.25rem, 5vw, 5.5rem);
+  --page-max: 90rem;
+  --space-section: clamp(5rem, 9vw, 9rem);
+  --header-height: 5rem;
+  --motion-fast: 180ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

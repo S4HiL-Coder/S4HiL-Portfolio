@@ -1,0 +1,561 @@
+
+/* =========================================
+   S4HiL — RECRUITER ASSISTANT V2
+   ========================================= */
+
+.recruiter-assistant {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 90;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+/* Hide during portfolio construction */
+
+.build-overlay[data-active='true']
+~ .recruiter-assistant {
+  display: none;
+}
+
+/* =========================================
+   FLOATING BUTTON
+   ========================================= */
+
+.recruiter-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 48px;
+  padding: 13px 21px;
+
+  border: 1px solid #d2ff00;
+  border-radius: 999px;
+
+  color: #090909;
+  background: #d2ff00;
+
+  font-size: 12px;
+  font-weight: 650;
+
+  cursor: pointer;
+
+  box-shadow: 0 8px 35px #00000050;
+
+  transition:
+    transform 250ms ease,
+    background 250ms ease;
+}
+
+.recruiter-toggle:hover {
+  transform: translateY(-3px);
+  background: #e0ff4d;
+}
+
+/* =========================================
+   CHAT PANEL
+   ========================================= */
+
+.recruiter-panel {
+  display: flex;
+  flex-direction: column;
+
+  width: min(390px, calc(100vw - 32px));
+
+  height: min(
+    600px,
+    calc(100dvh - 110px)
+  );
+
+  min-height: 0;
+  overflow: hidden;
+
+  border: 1px solid #353535;
+  border-radius: 16px;
+
+  color: #eee;
+  background: #111111;
+
+  box-shadow: 0 20px 80px #00000090;
+
+  animation:
+    recruiter-enter 300ms
+    cubic-bezier(.16, 1, .3, 1) both;
+}
+
+@keyframes recruiter-enter {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   FIXED HEADER
+   ========================================= */
+
+.recruiter-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  flex-shrink: 0;
+
+  padding: 15px;
+
+  border-bottom: 1px solid #292929;
+
+  background: #141414;
+}
+
+.recruiter-avatar {
+  display: grid;
+  place-items: center;
+
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  border-radius: 8px;
+
+  color: #090909;
+  background: #d2ff00;
+}
+
+.recruiter-header-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.recruiter-header-text h2 {
+  margin: 0;
+
+  color: #eee;
+
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -.02em;
+}
+
+.recruiter-header-text > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  margin-top: 4px;
+
+  color: #999;
+
+  font-size: 10px;
+}
+
+.recruiter-online-dot {
+  width: 6px;
+  height: 6px;
+
+  background: #d2ff00;
+
+  border-radius: 50%;
+}
+
+.recruiter-icon-button {
+  display: grid;
+  place-items: center;
+
+  width: 32px;
+  height: 32px;
+
+  flex-shrink: 0;
+
+  color: #aaa;
+  background: transparent;
+
+  border: 0;
+  border-radius: 6px;
+
+  cursor: pointer;
+}
+
+.recruiter-icon-button:hover {
+  color: #fff;
+  background: #252525;
+}
+
+/* =========================================
+   INDEPENDENT CHAT SCROLLING
+   ========================================= */
+
+.recruiter-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  flex: 1 1 0%;
+  min-height: 0;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding: 16px;
+
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+
+  scroll-behavior: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: #555 #161616;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent message compression */
+
+.recruiter-messages > * {
+  flex-shrink: 0;
+}
+
+/* Visible scrollbar */
+
+.recruiter-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.recruiter-messages::-webkit-scrollbar-track {
+  background: #161616;
+}
+
+.recruiter-messages::-webkit-scrollbar-thumb {
+  background: #484848;
+  border-radius: 10px;
+}
+
+.recruiter-messages::-webkit-scrollbar-thumb:hover {
+  background: #686868;
+}
+
+/* =========================================
+   ASSISTANT MESSAGES
+   ========================================= */
+
+.recruiter-message {
+  padding: 13px;
+
+  border: 1px solid #292929;
+  border-radius: 10px;
+
+  background: #1a1a1a;
+}
+
+.recruiter-message-name {
+  display: block;
+
+  margin-bottom: 9px;
+
+  color: #d2ff00;
+
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: .08em;
+}
+
+.recruiter-message p {
+  margin: 0;
+
+  color: #d2d2d2;
+
+  font-size: 12px;
+  line-height: 1.75;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.recruiter-small-label {
+  color: #999;
+
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: .08em;
+}
+
+/* =========================================
+   SUGGESTED QUESTIONS
+   ========================================= */
+
+.recruiter-suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.recruiter-suggestions button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  width: 100%;
+  padding: 10px;
+
+  color: #ccc;
+  background: transparent;
+
+  border: 1px solid #343434;
+  border-radius: 7px;
+
+  font-size: 11px;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.recruiter-suggestions button:hover {
+  color: #d2ff00;
+  border-color: #d2ff00;
+}
+
+.recruiter-suggestions svg {
+  flex-shrink: 0;
+  color: #d2ff00;
+}
+
+/* =========================================
+   COMPLETE CHAT HISTORY
+   ========================================= */
+
+.recruiter-conversation {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.recruiter-chat-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  animation:
+    recruiter-message-enter
+    220ms ease both;
+}
+
+@keyframes recruiter-message-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* User messages */
+
+.recruiter-user-message {
+  align-self: flex-end;
+
+  max-width: 88%;
+  padding: 11px 13px;
+
+  color: #e2f4a4;
+  background: #202511;
+
+  border: 1px solid #39421c;
+  border-radius: 10px 10px 3px 10px;
+
+  font-size: 12px;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.recruiter-user-label {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: #a3b95a;
+
+  font-family: monospace;
+  font-size: 8px;
+  letter-spacing: .1em;
+}
+
+/* Response links */
+
+.recruiter-response-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-top: 13px;
+
+  color: #d2ff00;
+
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.recruiter-response-link:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   FIXED BOTTOM INPUT
+   ========================================= */
+
+.recruiter-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  flex-shrink: 0;
+
+  margin: 0;
+  padding: 12px 14px;
+
+  background: #141414;
+
+  border-top: 1px solid #292929;
+}
+
+.recruiter-form input {
+  flex: 1;
+  min-width: 0;
+
+  height: 44px;
+
+  padding: 10px 12px;
+
+  color: #eee;
+  background: #191919;
+
+  border: 1px solid #353535;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.recruiter-form input::placeholder {
+  color: #888;
+  font-size: 12px;
+}
+
+.recruiter-form input:focus {
+  outline: 1px solid #d2ff00;
+}
+
+.recruiter-form button {
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+
+  color: #090909;
+  background: #d2ff00;
+
+  border: 0;
+  border-radius: 8px;
+
+  cursor: pointer;
+}
+
+.recruiter-form button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.recruiter-disclaimer {
+  flex-shrink: 0;
+
+  padding: 0 14px 12px;
+
+  color: #999;
+  background: #141414;
+
+  font-family: monospace;
+  font-size: 9px;
+  text-align: center;
+}
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+   ========================================= */
+
+.recruiter-assistant button:focus-visible,
+.recruiter-assistant a:focus-visible {
+  outline: 2px solid #d2ff00;
+  outline-offset: 3px;
+}
+
+.recruiter-messages:focus-visible {
+  outline: 1px solid #d2ff00;
+  outline-offset: -2px;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+   ========================================= */
+
+@media (max-width: 700px) {
+  .recruiter-assistant {
+    right: 16px;
+    bottom: max(
+      16px,
+      env(safe-area-inset-bottom)
+    );
+  }
+
+  .recruiter-panel {
+    width: min(
+      390px,
+      calc(100vw - 32px)
+    );
+
+    height: min(
+      560px,
+      calc(100dvh - 110px)
+    );
+  }
+
+  .recruiter-toggle {
+    padding: 12px 16px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .recruiter-assistant *,
+  .recruiter-assistant *::before,
+  .recruiter-assistant *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

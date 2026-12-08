@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.cache/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+!.env.example
+*.local
+
+# Private design references
+references/

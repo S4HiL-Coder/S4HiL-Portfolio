@@ -1,0 +1,152 @@
+[
+  {
+    "file": "keyframes/0001-hero-initial.jpg",
+    "decoded_frame_1based": 1,
+    "source_pts_seconds": "0.000000",
+    "crop": "1080x590, requested x0 y665; chroma alignment may round y down"
+  },
+  {
+    "file": "keyframes/0008-hero-fade.jpg",
+    "decoded_frame_1based": 8,
+    "source_pts_seconds": "0.233333",
+    "crop": "1080x590, requested x0 y665; chroma alignment may round y down"
+  },
+  {
+    "file": "keyframes/0021-hero-reveal.jpg",
+    "decoded_frame_1based": 21,
+    "source_pts_seconds": "0.666667",
+    "crop": "1080x590, requested x0 y665; chroma alignment may round y down"
+  },
+  {
+    "file": "keyframes/0061-hero-settled.jpg",
+    "decoded_frame_1based": 61,
+    "source_pts_seconds": "2.000000",
+    "crop": "1080x590, requested x0 y665; chroma alignment may round y down"
+  },
+  {
+    "file": "keyframes/0145-intro-title.jpg",
+    "decoded_frame_1based": 145,
+    "source_pts_seconds": "4.800000",
+    "crop": "1080x590, requested x0 y665; chroma alignment may round y down"
+  },
+  {
+    "file": "keyframes/0166-about.jpg",
+    "decoded_frame_1based": 166,
+    "source_pts_seconds": "5.500000",
+    "crop": "1080x590, requested x0 y665; chroma alignment may round y down"
+  },
+  {
+    "file": "keyframes/0208-imagine.jpg",
+    "decoded_frame_1based": 208,
+    "source_pts_seconds": "6.900000",
+    "crop": "1080x590, requested x0 y665; chroma alignment may round y down"
+  },
+  {
+    "file": "keyframes/0224-engineer.jpg",
+    "decoded_frame_1based": 224,
+    "source_pts_seconds": "7.433333",
+    "crop": "1080x590, requested x0 y665; chroma alignment may round y down"
+  },
+  {
+    "file": "keyframes/0235-launch.jpg",
+    "decoded_frame_1based": 235,
+    "source_pts_seconds": "7.800000",
+    "crop": "1080x590, requested x0 y665; chroma alignment may round y down"
+  },
+  {
+    "file": "keyframes/0259-services.jpg",
+    "decoded_frame_1based": 259,
+    "source_pts_seconds": "8.600000",
+    "crop": "1080x590, requested x0 y665; chroma alignment may round y down"
+  },
+  {
+    "file": "keyframes/0287-selected-work.jpg",
+    "decoded_frame_1based": 287,
+    "source_pts_seconds": "9.533333",
+    "crop": "1080x590, requested x0 y665; chroma alignment may round y down"
+  },
+  {
+    "file": "keyframes/0309-project-ultron.jpg",
+    "decoded_frame_1based": 309,
+    "source_pts_seconds": "10.266667",
+    "crop": "1080x590, requested x0 y665; chroma alignment may round y down"
+  },
+  {
+    "file": "keyframes/0326-project-celestio.jpg",
+    "decoded_frame_1based": 326,
+    "source_pts_seconds": "10.833333",
+    "crop": "1080x590, requested x0 y665; chroma alignment may round y down"
+  },
+  {
+    "file": "keyframes/0336-project-symconnect.jpg",
+    "decoded_frame_1based": 336,
+    "source_pts_seconds": "11.166667",
+    "crop": "1080x590, requested x0 y665; chroma alignment may round y down"
+  },
+  {
+    "file": "keyframes/0348-project-pymeet.jpg",
+    "decoded_frame_1based": 348,
+    "source_pts_seconds": "11.566667",
+    "crop": "1080x590, requested x0 y665; chroma alignment may round y down"
+  },
+  {
+    "file": "keyframes/0357-project-clientflow.jpg",
+    "decoded_frame_1based": 357,
+    "source_pts_seconds": "11.866667",
+    "crop": "1080x590, requested x0 y665; chroma alignment may round y down"
+  },
+  {
+    "file": "keyframes/0367-project-gymakhada.jpg",
+    "decoded_frame_1based": 367,
+    "source_pts_seconds": "12.200000",
+    "crop": "1080x590, requested x0 y665; chroma alignment may round y down"
+  },
+  {
+    "file": "keyframes/0377-ai-engine-heading.jpg",
+    "decoded_frame_1based": 377,
+    "source_pts_seconds": "12.533333",
+    "crop": "1080x590, requested x0 y665; chroma alignment may round y down"
+  },
+  {
+    "file": "keyframes/0385-ai-engine-detail.jpg",
+    "decoded_frame_1based": 385,
+    "source_pts_seconds": "12.800000",
+    "crop": "1080x590, requested x0 y665; chroma alignment may round y down"
+  },
+  {
+    "file": "keyframes/0397-journey-heading.jpg",
+    "decoded_frame_1based": 397,
+    "source_pts_seconds": "13.200000",
+    "crop": "1080x590, requested x0 y665; chroma alignment may round y down"
+  },
+  {
+    "file": "keyframes/0403-journey.jpg",
+    "decoded_frame_1based": 403,
+    "source_pts_seconds": "13.400000",
+    "crop": "1080x590, requested x0 y665; chroma alignment may round y down"
+  },
+  {
+    "file": "keyframes/0410-contact-obscured.jpg",
+    "decoded_frame_1based": 410,
+    "source_pts_seconds": "13.633333",
+    "crop": "1080x590, requested x0 y665; chroma alignment may round y down"
+  },
+  {
+    "file": "keyframes/0418-footer-obscured.jpg",
+    "decoded_frame_1based": 418,
+    "source_pts_seconds": "13.900000",
+    "crop": "1080x590, requested x0 y665; chroma alignment may round y down"
+  },
+  {
+    "file": "keyframes/0446-end-obscured.jpg",
+    "decoded_frame_1based": 446,
+    "source_pts_seconds": "14.833333",
+    "crop": "1080x590, requested x0 y665; chroma alignment may round y down"
+  },
+  {
+    "file": "keyframes/hero-page-2.000.png",
+    "decoded_frame_1based": 61,
+    "source_pts_seconds": "2.000000",
+    "crop": "1080x490, requested x0 y758; lossless PNG, page only"
+  }
+]

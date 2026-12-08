@@ -1,0 +1,483 @@
+
+/* =====================================
+   S4HiL — Cinematic Hero
+   ===================================== */
+
+.hero.hero--cinematic {
+  position: relative;
+  padding-top: clamp(1.25rem, 2vw, 2rem);
+  isolation: isolate;
+}
+
+.hero--cinematic .hero__eyebrow {
+  position: relative;
+  z-index: 5;
+  margin-bottom: 0;
+  color: #909090;
+}
+
+/* Main cinematic stage */
+
+.hero__stage {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  height: clamp(
+    28rem,
+    calc(100svh - var(--header-height) - 7rem),
+    49rem
+  );
+  overflow: hidden;
+}
+
+/* Subtle background lighting */
+
+.hero__ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at 50% 55%,
+    #25252c45 0%,
+    #15151820 35%,
+    transparent 70%
+  );
+}
+
+/* =====================================
+   Orbital animation system
+   ===================================== */
+
+.hero__orbits {
+  position: absolute;
+  left: 50%;
+  top: 53%;
+  width: min(76%, 52rem);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orbit {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.065);
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.orbit--one {
+  inset: 0;
+  animation: orbit-clockwise 36s linear infinite;
+}
+
+.orbit--two {
+  inset: 12%;
+  border-style: dashed;
+  opacity: 0.7;
+  animation: orbit-counter 48s linear infinite;
+}
+
+.orbit--three {
+  inset: 25%;
+  animation: orbit-counter 24s linear infinite;
+}
+
+.orbit--four {
+  inset: 37%;
+  opacity: 0.6;
+  animation: orbit-clockwise 30s linear infinite;
+}
+
+.orbit__particle {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d2ff00;
+  box-shadow: 0 0 12px #d2ff0060;
+}
+
+.orbit--three .orbit__particle {
+  width: 4px;
+  height: 4px;
+  background: #e9e9d4;
+  box-shadow: 0 0 8px #ffffff30;
+}
+
+@keyframes orbit-clockwise {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-counter {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+/* =====================================
+   Oversized metallic typography
+   ===================================== */
+
+.hero.hero--cinematic .hero__title {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  z-index: 1;
+
+  margin: 0;
+
+  font-size: clamp(3rem, 15.5vw, 16rem);
+  font-size: clamp(3rem, 17cqw, 16rem);
+
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.075em;
+  text-align: center;
+  white-space: nowrap;
+
+  transform: translateY(-50%);
+
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f4f3fa 22%,
+    #d1d0db 49%,
+    #a09eae 76%,
+    #777582 100%
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* =====================================
+   Hero content composition
+   ===================================== */
+
+.hero.hero--cinematic .hero__composition {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1.45fr)
+    minmax(0, 1fr);
+
+  align-items: end;
+  gap: 0;
+  min-height: 0;
+}
+
+/* Left-side introduction */
+
+.hero.hero--cinematic .hero__role {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  z-index: 3;
+
+  padding-bottom: clamp(2rem, 6vh, 4rem);
+  padding-left: 0.3rem;
+}
+
+.hero--cinematic .hero__role > p {
+  margin-top: 0.9rem;
+
+  font-size: clamp(1.3rem, 2.5vw, 2.8rem);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+
+  color: #f0f0f0;
+}
+
+.hero--cinematic .hero__role em {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.hero--cinematic .hero__focus {
+  margin-top: 0.65rem;
+  color: #a0a0a0;
+  font-size: 0.75rem;
+}
+
+/* =====================================
+   Transparent portrait layer
+   ===================================== */
+
+.hero.hero--cinematic .hero__portrait {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+
+  width: 100%;
+  max-width: none;
+  height: 86%;
+
+  align-self: end;
+  justify-self: center;
+
+  margin: 0;
+  padding: 0;
+
+  z-index: 2;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hero.hero--cinematic .hero__portrait img {
+  position: relative;
+
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center bottom;
+
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  mask-image: none;
+  -webkit-mask-image: none;
+  filter: none;
+}
+
+/* =====================================
+   Right-side contact interface
+   ===================================== */
+
+.hero.hero--cinematic .hero__note {
+  grid-column: 3;
+  grid-row: 1;
+
+  position: relative;
+  z-index: 3;
+
+  justify-self: end;
+  padding: 0 0.3rem clamp(2rem, 6vh, 4rem) 0;
+  text-align: right;
+}
+
+.hero--cinematic .hero__note > .eyebrow {
+  color: #d2ff00;
+  font-size: 0.6rem;
+}
+
+.hero--cinematic .hero__note p {
+  margin-block: 0.8rem 1rem;
+  color: #a5a5a5;
+  font-size: 0.75rem;
+  line-height: 1.65;
+}
+
+.hero__contact-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+
+  padding: 0.75rem 1.4rem;
+  min-height: 44px;
+
+  border: 1px solid #414141;
+  border-radius: 999px;
+
+  background: transparent;
+  color: #f0f0f0;
+
+  font-size: 0.75rem;
+  text-decoration: none;
+
+  transition:
+    background 250ms ease,
+    color 250ms ease,
+    border-color 250ms ease;
+}
+
+.hero__contact-button:hover {
+  background: #d2ff00;
+  color: #090909;
+  border-color: #d2ff00;
+}
+
+/* =====================================
+   Bottom status bar
+   ===================================== */
+
+.hero.hero--cinematic .hero__baseline {
+  position: relative;
+  z-index: 5;
+
+  padding-block: 0.9rem;
+
+  border-top: 1px solid #242424;
+  color: #888;
+}
+
+.hero__availability {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero__scroll-link svg {
+  animation: scroll-indicator 1.8s ease-in-out infinite;
+}
+
+@keyframes scroll-indicator {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+/* =====================================
+   Tablet adjustments
+   ===================================== */
+
+@media (min-width: 701px) and (max-width: 1000px) {
+  .hero.hero--cinematic .hero__role > p {
+    font-size: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  .hero--cinematic .hero__note p {
+    font-size: 0.65rem;
+  }
+}
+
+/* =====================================
+   Mobile composition
+   ===================================== */
+
+@media (max-width: 700px) {
+  .hero.hero--cinematic {
+    padding-top: 1.5rem;
+  }
+
+  .hero__stage {
+    height: auto;
+    min-height: 0;
+  }
+
+  .hero.hero--cinematic .hero__title {
+    top: clamp(3rem, 17vw, 6rem);
+    font-size: 17cqw;
+    letter-spacing: -0.075em;
+    text-align: center;
+  }
+
+  .hero__orbits {
+    width: 110%;
+    top: 35%;
+  }
+
+  .hero.hero--cinematic .hero__composition {
+    position: relative;
+    inset: auto;
+
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+
+    gap: 1.25rem 0.8rem;
+    min-height: 0;
+  }
+
+  .hero.hero--cinematic .hero__portrait {
+    grid-column: 1 / -1;
+    grid-row: 1;
+
+    width: min(100%, 26rem);
+    height: clamp(19rem, 95vw, 27rem);
+    margin: 0;
+  }
+
+  .hero.hero--cinematic .hero__portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+
+  .hero.hero--cinematic .hero__role {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    padding: 0 0 1.5rem;
+  }
+
+  .hero.hero--cinematic .hero__role > p {
+    font-size: clamp(1rem, 4.1vw, 1.75rem);
+  }
+
+  .hero--cinematic .hero__focus {
+    font-size: 0.625rem;
+  }
+
+  .hero.hero--cinematic .hero__note {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    padding: 0 0 1.5rem;
+  }
+
+  .hero--cinematic .hero__note p {
+    font-size: 0.65rem;
+  }
+
+  .hero--cinematic .hero__note > .eyebrow {
+    font-size: 0.5rem;
+  }
+
+  .hero__contact-button {
+    padding: 0.6rem 1rem;
+    font-size: 0.625rem;
+  }
+
+  .hero.hero--cinematic .hero__baseline {
+    font-size: 0.5rem;
+  }
+}
+
+/* =====================================
+   Accessibility
+   ===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero--cinematic .orbit,
+  .hero__scroll-link svg {
+    animation: none;
+  }
+}

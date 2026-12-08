@@ -1,0 +1,507 @@
+
+/* =========================================
+   S4HiL — FULL PORTFOLIO BUILD ENGINE
+   ========================================= */
+
+/* Prevent competing smooth-scroll systems */
+
+html.s4hil-building {
+  scroll-behavior: auto !important;
+  scroll-snap-type: none !important;
+}
+
+/* Hide recruiter assistant during construction */
+
+html.s4hil-building .recruiter-assistant {
+  display: none !important;
+}
+
+/* =========================================
+   REAL WEBSITE ELEMENT CONSTRUCTION
+   ========================================= */
+
+html.s4hil-building .s4hil-build-target {
+  opacity: var(--build-opacity, 0) !important;
+
+  clip-path: inset(
+    0 var(--build-wipe, 100%) 0 0
+  ) !important;
+
+  transition: none !important;
+}
+
+/* Portrait entrance is bottom to top */
+
+html.s4hil-building
+.s4hil-build-target.s4hil-build-portrait {
+  clip-path: none !important;
+
+  translate: 0 var(--build-rise, 0px);
+
+  transition: none !important;
+}
+
+/* =========================================
+   FIXED CONSTRUCTION OVERLAY
+   ========================================= */
+
+.build-overlay {
+  position: fixed;
+  inset: 0;
+
+  z-index: 2000;
+
+  overflow: hidden;
+
+  pointer-events: none;
+
+  isolation: isolate;
+}
+
+/* =========================================
+   COLLABORATIVE CURSOR AGENTS
+   ========================================= */
+
+.build-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  display: flex;
+  align-items: flex-start;
+
+  gap: 1px;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  will-change: transform;
+
+  z-index: 4;
+
+  transition: opacity 180ms ease;
+}
+
+.build-cursor svg {
+  display: block;
+
+  flex-shrink: 0;
+
+  filter: drop-shadow(
+    0 2px 4px #00000080
+  );
+}
+
+.build-cursor-label {
+  display: inline-flex;
+
+  margin-top: 17px;
+
+  padding: 5px 8px;
+
+  border-radius: 3px;
+
+  background: currentColor;
+
+  white-space: nowrap;
+
+  box-shadow: 0 4px 12px #00000050;
+}
+
+.build-cursor-label > span {
+  color: #090909;
+
+  font-family: monospace;
+  font-size: 10px;
+
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.build-cursor.is-leading {
+  z-index: 5;
+}
+
+.build-cursor.is-leading
+.build-cursor-label {
+  box-shadow:
+    0 0 0 1px #ffffff50,
+    0 5px 20px #00000080;
+}
+
+/* =========================================
+   COMPONENT SELECTION FRAME
+   ========================================= */
+
+.build-selection {
+  --selection-color: #d2ff00;
+
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 0;
+  height: 0;
+
+  opacity: 0;
+
+  border: 1px solid var(--selection-color);
+
+  background: #ffffff03;
+
+  pointer-events: none;
+
+  z-index: 2;
+}
+
+.selection-corner {
+  position: absolute;
+
+  width: 6px;
+  height: 6px;
+
+  background: #090909;
+
+  border: 1px solid var(--selection-color);
+}
+
+.corner-tl {
+  top: -3px;
+  left: -3px;
+}
+
+.corner-tr {
+  top: -3px;
+  right: -3px;
+}
+
+.corner-bl {
+  bottom: -3px;
+  left: -3px;
+}
+
+.corner-br {
+  right: -3px;
+  bottom: -3px;
+}
+
+/* =========================================
+   BUILD CONTROLS
+   ========================================= */
+
+.build-controls {
+  position: fixed;
+
+  bottom: 24px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  z-index: 10;
+
+  pointer-events: auto;
+}
+
+/* Construction console */
+
+.build-console {
+  width: min(
+    440px,
+    calc(100vw - 32px)
+  );
+
+  padding: 14px 16px;
+
+  color: #eeeeee;
+
+  background: rgba(15, 15, 15, 0.96);
+
+  border: 1px solid #41472c;
+  border-radius: 10px;
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  box-shadow: 0 15px 50px #00000070;
+}
+
+.build-console-top {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+/* Build status indicator */
+
+.build-indicator {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  color: #d2ff00;
+
+  font-family: monospace;
+  font-size: 10px;
+
+  letter-spacing: 0.07em;
+}
+
+.build-indicator i {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #d2ff00;
+
+  box-shadow: 0 0 10px #d2ff0040;
+}
+
+.build-percentage {
+  color: #d2ff00;
+
+  font-family: monospace;
+  font-size: 12px;
+
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   CONSTRUCTION PROGRESS
+   ========================================= */
+
+.build-progress {
+  width: 100%;
+  height: 3px;
+
+  margin-block: 12px;
+
+  overflow: hidden;
+
+  background: #33372a;
+
+  border-radius: 2px;
+}
+
+.build-progress-fill {
+  height: 100%;
+
+  background: #d2ff00;
+
+  border-radius: inherit;
+
+  transition: width 220ms ease;
+}
+
+.build-console-bottom {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+.build-task {
+  flex: 1;
+
+  min-width: 0;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  color: #aaaaaa;
+
+  font-family: monospace;
+  font-size: 10px;
+
+  white-space: nowrap;
+}
+
+/* =========================================
+   PAUSE AND SKIP BUTTONS
+   ========================================= */
+
+.build-actions {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  flex-shrink: 0;
+}
+
+.build-action,
+.build-skip {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 34px;
+
+  border: 1px solid #414141;
+  border-radius: 5px;
+
+  cursor: pointer;
+
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.build-action {
+  width: 34px;
+
+  color: #eeeeee;
+  background: transparent;
+}
+
+.build-action:hover {
+  color: #d2ff00;
+  border-color: #d2ff00;
+}
+
+.build-skip {
+  gap: 7px;
+
+  padding: 7px 12px;
+
+  color: #090909;
+  background: #d2ff00;
+
+  border-color: #d2ff00;
+
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.build-skip:hover {
+  background: #e1ff5c;
+}
+
+/* =========================================
+   REPLAY BUTTON
+   ========================================= */
+
+.swarm-replay {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 38px;
+
+  padding: 9px 15px;
+
+  color: #bbbbbb;
+
+  background: rgba(15, 15, 15, 0.94);
+
+  border: 1px solid #383838;
+  border-radius: 999px;
+
+  font-size: 11px;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  backdrop-filter: blur(12px);
+
+  transition:
+    color 250ms ease,
+    border-color 250ms ease,
+    transform 250ms ease;
+}
+
+.swarm-replay:hover {
+  color: #d2ff00;
+
+  border-color: #d2ff00;
+
+  transform: translateY(-2px);
+}
+
+.swarm-replay svg {
+  color: #d2ff00;
+}
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+   ========================================= */
+
+.build-controls button:focus-visible {
+  outline: 2px solid #d2ff00;
+
+  outline-offset: 4px;
+}
+
+/* =========================================
+   RESPONSIVE CONTROLS
+   ========================================= */
+
+@media (max-width: 700px) {
+  .build-controls {
+    bottom: max(
+      16px,
+      env(safe-area-inset-bottom)
+    );
+
+    left: 16px;
+
+    transform: none;
+  }
+
+  .build-console {
+    width: calc(100vw - 32px);
+  }
+
+  .build-cursor-label {
+    padding: 3px 5px;
+  }
+
+  .build-cursor-label > span {
+    font-size: 8px;
+  }
+
+  .build-cursor svg {
+    width: 18px;
+    height: 22px;
+  }
+
+  .swarm-replay {
+    min-height: 44px;
+
+    padding: 8px 12px;
+
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .build-overlay {
+    display: none !important;
+  }
+
+  .s4hil-build-target {
+    opacity: 1 !important;
+    clip-path: none !important;
+    translate: none !important;
+  }
+}
