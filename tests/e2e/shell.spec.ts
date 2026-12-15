@@ -57,7 +57,7 @@ test(
 
     const cards = projects.getByRole('article');
 
-    await expect(cards).toHaveCount(3);
+    await expect(cards).toHaveCount(4);
 
     await expect(
       projects.getByRole('heading', {
@@ -79,6 +79,29 @@ test(
         exact: true,
       }),
     ).toBeVisible();
+
+    await expect(
+      projects.getByRole('heading', { name: 'SET DRIP', exact: true }),
+    ).toBeVisible();
+
+    /* Validate all four cinematic project visuals */
+
+    await expect(
+      page.locator('#engineering .motion-panel')
+    ).toHaveCount(4);
+
+    const setdripVisual = page.locator(
+      '.motion-panel--set-drip img'
+    );
+
+    await setdripVisual.scrollIntoViewIfNeeded();
+
+    await expect.poll(() =>
+      setdripVisual.evaluate(
+        (img: HTMLImageElement) =>
+          img.complete && img.naturalWidth > 0
+      )
+    ).toBe(true);
 
     /* Validate all internal navigation anchors */
 
@@ -459,3 +482,23 @@ test(
     ).toBeVisible();
   },
 );
+
+test('SET DRIP case study and recruiter assistant are connected', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/#work');
+  const card = page.locator('#work article').filter({ has: page.getByRole('heading', { name: 'SET DRIP', exact: true }) });
+  await expect(card).toHaveCount(1);
+  await card.getByRole('link', { name: 'Explore project', exact: true }).click();
+  await expect(page).toHaveURL(/\?project=set-drip$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'SET DRIP' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Visit live store' })).toHaveAttribute('href', 'https://setdrip.shop/');
+  for (const image of await page.locator('.case-study img').all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+  }
+  await page.getByRole('link', { name: 'Back to portfolio' }).click();
+  await page.getByRole('button', { name: 'Ask S4HiL', exact: true }).click();
+  await page.getByRole('textbox', { name: 'Ask a portfolio question' }).fill('What is SET DRIP?');
+  await page.getByRole('button', { name: 'Send question' }).click();
+  await expect(page.getByRole('log', { name: 'Chat messages' }).getByRole('link', { name: 'Explore SET DRIP', exact: true })).toHaveAttribute('href', /\?project=set-drip$/);
+});

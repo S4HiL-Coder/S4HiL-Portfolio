@@ -185,6 +185,52 @@ const projects: Project[] = [
     nextSteps:
       'Finalize the system architecture and begin development of the first functional ARIS AI prototype.',
   },
+  {
+    id: 'set-drip',
+    number: '04',
+    name: 'SET DRIP',
+    mark: 'SET DRIP.',
+    category: 'E-Commerce & Shopify Development',
+    status: 'Storefront developed',
+    accent: '#d2ff00',
+    background: '#171717',
+    cover: 'assets/projects/set-drip/cover.webp',
+    logo: 'assets/projects/set-drip/logo.webp',
+    coverLabel: 'Desktop storefront mockup',
+    description:
+      'A Shopify-powered fashion storefront for a Gen Z gym wear and streetwear brand, combining bold visual identity, responsive shopping experiences and branded customer communications.',
+    problem:
+      'A fashion brand needs a cohesive online storefront that makes product discovery straightforward across devices and carries its identity through the customer journey.',
+    solution:
+      'A branded Shopify storefront with customized theme presentation, product collections, store information pages and tailored Liquid-based customer email templates.',
+    features: [
+      'Shopify storefront and theme customization',
+      'Responsive desktop and mobile presentation',
+      'Branded product collections and visual merchandising',
+      'Liquid-based customer notification templates',
+      'Shipping, returns, sizing and FAQ content',
+      'Checkout and payment configuration work',
+    ],
+    technologies: [
+      'Shopify',
+      'Shopify Liquid',
+      'HTML5',
+      'CSS3',
+      'Responsive Web Design',
+      'Shopify Admin',
+    ],
+    technologyNote:
+      'Development work focuses on Shopify customization and customer experience. The supplied desktop and mobile visuals are promotional mockups, not independently verified production screenshots. Checkout functionality and campaign performance are not claimed as verified.',
+    nextSteps:
+      'Continue validating the shopping experience, checkout, mobile usability and marketing integrations against real store activity.',
+    screenshots: [
+      {
+        src: 'assets/projects/set-drip/mobile.webp',
+        alt: 'SET DRIP mobile storefront and brand presentation mockup',
+      },
+    ],
+    demoUrl: 'https://setdrip.shop/',
+  },
 ];
 
 const base = import.meta.env.BASE_URL;
@@ -359,9 +405,11 @@ export function ProjectDetail({
   }
 
   const featureLabel =
-    project.id === 'gym-automation'
-      ? 'Project functionality'
-      : 'Planned features';
+    project.id === 'set-drip'
+      ? 'Development scope'
+      : project.id === 'gym-automation'
+        ? 'Project functionality'
+        : 'Planned features';
 
   return (
     <main
@@ -403,7 +451,7 @@ export function ProjectDetail({
               target="_blank"
               rel="noopener noreferrer"
             >
-              Live demo
+              {project.id === 'set-drip' ? 'Visit live store' : 'Live demo'}
               <ArrowUpRight size={17} />
             </a>
           )}
@@ -552,7 +600,7 @@ export function ProjectDetail({
               05 / GALLERY
             </span>
 
-            <h2>Product in action.</h2>
+            <h2>{project.id === 'set-drip' ? 'Storefront mockups.' : 'Product in action.'}</h2>
 
             <div className="case-gallery">
               {project.screenshots.map((image) => (

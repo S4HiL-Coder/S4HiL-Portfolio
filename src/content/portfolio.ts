@@ -60,8 +60,8 @@ export const portfolio = {
       source: 'Owner brief; supplied résumé p1. Stack is planned, not implementation evidence.',
     },
     {
-      id: 'jarvis-ai',
-      name: 'Jarvis AI',
+      id: 'aris-ai',
+      name: 'ARIS AI',
       category: 'Personalized cross-device AI assistant',
       status: 'coming-soon',
       statusLabel: 'Coming soon',
@@ -71,6 +71,26 @@ export const portfolio = {
       media: {},
       links: {},
       source: 'Owner brief (status and direction); supplied résumé p1.',
+    },
+    {
+      id: 'set-drip',
+      name: 'SET DRIP',
+      category: 'E-Commerce & Shopify Development',
+      status: 'storefront-developed',
+      statusLabel: 'Storefront developed',
+      description:
+        'Shopify-powered gym wear and streetwear storefront with customized branding, product presentation and customer notifications.',
+      technologies: {
+        demonstrated: ['Shopify', 'Shopify Liquid', 'HTML5', 'CSS3', 'Shopify Admin'],
+        planned: [],
+      },
+      media: {
+        cover: 'assets/projects/set-drip/cover.webp',
+        logo: 'assets/projects/set-drip/logo.webp',
+        screenshots: [{ src: 'assets/projects/set-drip/mobile.webp', alt: 'SET DRIP mobile storefront mockup' }],
+      },
+      links: { live: 'https://setdrip.shop/' },
+      source: 'Owner project brief and supplied storefront mockups.',
     },
   ],
   skills: [

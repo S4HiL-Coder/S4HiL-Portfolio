@@ -37,6 +37,16 @@ type ChatTurn = {
 
 const knowledge: FAQ[] = [
   {
+    question: 'What is SET DRIP?',
+    pattern: /\bset[\s-]*drip\b|\bsetdrip\.shop\b|streetwear|e[\s-]*commerce|gym wear/i,
+    answer:
+      'SET DRIP is a Shopify-powered gym wear and streetwear storefront. Sahil worked on the branded shopping experience, theme customization and Liquid-based customer notifications.',
+    link: {
+      label: 'Explore SET DRIP',
+      href: `${base}?project=set-drip`,
+    },
+  },
+  {
     question: 'Tell me about Gym Automation System.',
     pattern: /gym|membership|renewal/i,
     answer:
@@ -71,7 +81,7 @@ const knowledge: FAQ[] = [
     pattern: /projects?|portfolio|selected work|demo/i,
     suggested: true,
     answer:
-      'Sahil has three featured projects:\n\n01. Gym Automation System — Demo ready.\n02. SpendSync — In development.\n03. ARIS AI — Coming soon.',
+      'Sahil has four featured projects:\n\n01. Gym Automation System — Demo ready.\n02. SpendSync — In development.\n03. ARIS AI — Coming soon.\n04. SET DRIP — Storefront developed.',
     link: {
       label: 'View selected projects',
       href: '#work',

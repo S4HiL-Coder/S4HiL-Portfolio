@@ -47,7 +47,7 @@ describe('portfolio foundation', () => {
     ).not.toBeInTheDocument();
   });
 
-  it('presents exactly three projects with honest availability', () => {
+  it('presents exactly four projects with honest availability', () => {
     render(<App />);
 
     const projects = within(
@@ -58,7 +58,7 @@ describe('portfolio foundation', () => {
 
     expect(
       projects.getAllByRole('article'),
-    ).toHaveLength(3);
+    ).toHaveLength(4);
 
     expect(
       projects.getByRole('heading', {
@@ -79,6 +79,12 @@ describe('portfolio foundation', () => {
     ).toBeVisible();
 
     expect(
+      projects.getByRole('heading', { name: /^SET DRIP$/ }),
+    ).toBeVisible();
+
+    expect(projects.getByText('Storefront developed')).toBeVisible();
+
+    expect(
       projects.getByText('Demo ready'),
     ).toBeVisible();
 
@@ -94,7 +100,7 @@ describe('portfolio foundation', () => {
       projects.getAllByRole('link', {
         name: 'Explore project',
       }),
-    ).toHaveLength(3);
+    ).toHaveLength(4);
 
     expect(
       projects.queryByRole('link', {

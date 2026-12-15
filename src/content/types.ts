@@ -1,4 +1,4 @@
-export type ProjectStatus = 'demo-ready' | 'in-development' | 'coming-soon';
+export type ProjectStatus = 'demo-ready' | 'in-development' | 'coming-soon' | 'storefront-developed';
 
 export interface ProjectMedia {
   readonly logo?: string;
@@ -59,7 +59,7 @@ export interface PortfolioContent {
   };
   readonly resume: { readonly url: string; readonly filename: string };
   readonly navigation: readonly { readonly label: string; readonly href: `#${string}` }[];
-  readonly projects: readonly [Project, Project, Project];
+  readonly projects: readonly Project[];
   readonly skills: readonly SkillGroup[];
   readonly experience: readonly {
     readonly organization: string;

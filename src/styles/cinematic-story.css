@@ -528,3 +528,45 @@
     translate: none;
   }
 }
+
+
+/* SET DRIP — Fourth floating project */
+
+.motion-panel--set-drip {
+  bottom: 7%;
+  right: 3%;
+  width: min(23%, 260px);
+
+  transform:
+    translateZ(55px)
+    rotateY(-15deg)
+    rotateZ(-7deg);
+}
+
+.motion-panel--set-drip .motion-panel-inner {
+  animation-delay: -3s;
+}
+
+/* Prevent overlap with the new project */
+
+.sphere-three {
+  right: 36%;
+  bottom: 10%;
+}
+
+@media (max-width: 700px) {
+  .motion-panel--set-drip {
+    width: 30%;
+    right: 3%;
+    bottom: 7%;
+  }
+
+  .motion-panel--spend {
+    top: 46%;
+  }
+
+  .sphere-three {
+    right: 38%;
+    bottom: 12%;
+  }
+}

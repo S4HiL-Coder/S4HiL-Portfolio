@@ -21,6 +21,11 @@ const visuals = [
     name: 'ARIS AI',
     image: 'assets/projects/aris-ai/cover.webp',
   },
+  {
+    id: 'set-drip',
+    name: 'SET DRIP',
+    image: 'assets/projects/set-drip/cover.webp',
+  },
 ];
 
 export function CinematicStory() {
@@ -125,8 +130,8 @@ export function CinematicStory() {
                   alt=""
                   loading="lazy"
                   decoding="async"
-                  width={visual.id === 'aris' ? 1648 : 2048}
-                  height={visual.id === 'aris' ? 928 : 682}
+                  width={visual.id === 'set-drip' ? 1672 : visual.id === 'aris' ? 1648 : 2048}
+                  height={visual.id === 'set-drip' ? 941 : visual.id === 'aris' ? 928 : 682}
                 />
               </div>
             </div>
